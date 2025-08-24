@@ -1,0 +1,43 @@
+services:
+  goals-backend:
+    networks:
+      - goals
+    container_name: backend
+    ports:
+      - 80:80
+    volumes:
+      - logs:/logs    
+    #image: ndragov99/goals-backend                 
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+  goals-frontend:
+    networks:
+      - goals
+    container_name: frontend
+    ports:
+      - 3000:3000
+    #image: ndragov99/goals-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+  
+  mongo:
+    networks:
+      - goals
+    container_name: mongodb
+    volumes: 
+      - data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+    image: mongo
+  
+volumes:
+  data:
+  logs:
+
+networks:
+  goals:
+

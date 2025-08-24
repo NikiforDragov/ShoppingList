@@ -84,7 +84,7 @@ app.delete('/products/:id', async (req, res) => {
 });
 
 mongoose.connect(
-  `mongodb://max:secret@mongodb:27017/list-products?authSource=admin`,
+  `mongodb://mongoadmin:secret@mongodb:27017/list-products?authSource=admin`,
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,

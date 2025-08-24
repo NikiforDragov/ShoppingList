@@ -1,0 +1,42 @@
+services:
+  shoppinglist-backend:
+    depends_on:
+      - mongodb
+    networks:
+      - shoppinglist
+    container_name: backend
+    ports:
+      - 80:80
+    volumes:
+      - logs:/logs
+      - node_modules:/node_modules 
+      - ./frontend/src:/src   
+    image: ndragov99/shoppinglist-backend                 
+  shoppinglist-frontend:
+    networks:
+      - shoppinglist
+    container_name: frontend
+    ports:
+      - 3000:3000
+    image: ndragov99/shoppinglist-frontend
+  
+  mongodb:
+    networks:
+      - shoppinglist
+    container_name: mongodb
+    volumes: 
+      - data:/data/db
+      - ./frontend/src:/src
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=secret
+    image: mongo
+  
+volumes:
+  data:
+  logs:
+  node_modules:
+
+networks:
+  shoppinglist:
+
